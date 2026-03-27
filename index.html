@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Wedding Invitation | Annaliza & Benedicto</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..900;1,400..900&family=Montserrat:wght@300;400;600&family=Great+Vibes&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --gold: #c9a96e;
+      --dark-gold: #a67c00;
+      --bg-color: #f4e9e2; 
+      /* Kulay ng Red Rose Petals */
+      --rose-red: linear-gradient(135deg, #d31027 0%, #8b0000 100%);
+    }
+
+    body {
+      margin: 0;
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background-color: var(--bg-color);
+      background-image: radial-gradient(circle at center, #ffffff 0%, #f4e9e2 100%);
+      font-family: 'Montserrat', sans-serif;
+      overflow: hidden;
+      perspective: 1000px;
+    }
+
+    /* Falling Red Rose Petals */
+    .petal {
+      position: absolute;
+      background: var(--rose-red);
+      /* Hugis ng Rose Petal */
+      border-radius: 150% 10% 150% 10%;
+      opacity: 0.8;
+      z-index: 0;
+      filter: drop-shadow(2px 2px 4px rgba(0,0,0,0.2));
+      animation: fall linear infinite;
+    }
+
+    @keyframes fall {
+      0% { 
+        transform: translateY(-10vh) rotate(0deg) scale(0.8); 
+        opacity: 0; 
+      }
+      10% { opacity: 0.8; }
+      90% { opacity: 0.7; }
+      100% { 
+        transform: translateY(110vh) rotate(450deg) scale(1.1); 
+        opacity: 0; 
+      }
+    }
+
+    /* Card Container */
+    .card-wrapper {
+      position: relative;
+      z-index: 2;
+      filter: drop-shadow(0 40px 80px rgba(0,0,0,0.25));
+      animation: floatCard 4s ease-in-out infinite;
+    }
+
+    @keyframes floatCard {
+      0%, 100% { transform: translateY(0) rotateX(1deg); }
+      50% { transform: translateY(-10px) rotateX(0deg); }
+    }
+
+    .card {
+      position: relative;
+      background: #fff;
+      width: 380px;
+      height: 620px;
+      padding: 40px 30px;
+      box-sizing: border-box;
+      text-align: center;
+      border-radius: 8px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      border: 1px solid rgba(0,0,0,0.03);
+    }
+
+    /* Gold Frame Details */
+    .border-frame {
+      position: absolute;
+      top: 15px; left: 15px; right: 15px; bottom: 15px;
+      border: 1px solid var(--gold);
+      pointer-events: none;
+    }
+
+    .corner {
+      position: absolute;
+      width: 50px;
+      height: 50px;
+      border: 2px solid var(--gold);
+      z-index: 2;
+    }
+    .top-left { top: 0; left: 0; border-right: none; border-bottom: none; }
+    .bottom-right { bottom: 0; right: 0; border-left: none; border-top: none; }
+
+    /* Content Typography */
+    .intro {
+      font-size: 9px;
+      letter-spacing: 3px;
+      color: #888;
+      text-transform: uppercase;
+      margin-bottom: 12px;
+    }
+
+    h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: 13px;
+      font-weight: 400;
+      letter-spacing: 2px;
+      color: #444;
+      margin: 0;
+    }
+
+    .names {
+      font-family: 'Great Vibes', cursive;
+      font-size: 38px;
+      margin: 25px 0;
+      color: var(--dark-gold);
+      line-height: 1.2;
+    }
+
+    .and {
+      font-family: 'Playfair Display', serif;
+      font-style: italic;
+      font-size: 18px;
+      color: #666;
+      margin: 10px 0;
+    }
+
+    .date-section {
+      margin: 25px 0;
+      padding: 15px 0;
+      border-top: 1px solid #f0f0f0;
+      border-bottom: 1px solid #f0f0f0;
+    }
+
+    .date {
+      font-family: 'Playfair Display', serif;
+      font-size: 20px;
+      letter-spacing: 2px;
+      font-weight: 700;
+      color: #333;
+    }
+
+    .location {
+      font-size: 12px;
+      line-height: 1.6;
+      color: #555;
+    }
+
+    .venue-bold {
+      font-weight: 600;
+      color: #222;
+      display: block;
+      margin-bottom: 3px;
+    }
+
+    .footer-note {
+      margin-top: 35px;
+      font-size: 10px;
+      letter-spacing: 1.5px;
+      color: var(--gold);
+      font-weight: 600;
+    }
+
+  </style>
+</head>
+<body>
+
+  <div id="petals-container"></div>
+
+  <div class="card-wrapper">
+    <div class="card">
+      <div class="corner top-left"></div>
+      <div class="corner bottom-right"></div>
+      <div class="border-frame"></div>
+
+      <div class="intro">Together with their families</div>
+      <h1>INVITE YOU TO THE WEDDING OF</h1>
+
+      <div class="names">
+        Benedicto H. Reyes
+        <div class="and">&</div>
+        Annaliza D. Padernos
+      </div>
+
+      <div class="date-section">
+        <div class="date">APRIL 07, 2026</div>
+        <div style="font-size: 11px; color: #888; margin-top: 5px;">TUESDAY | 3:00 PM</div>
+      </div>
+
+      <div class="location">
+        <span class="venue-bold">Brgy. San Miguel 1A</span>
+        Maragondon, Cavite<br>
+        <span style="font-style: italic; font-size: 11px;">(In front of Maragondon Cockpit Arena)</span>
+      </div>
+
+      <div class="footer-note">
+        WE REQUEST THE HONOR OF YOUR PRESENCE
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const container = document.getElementById('petals-container');
+    const petalCount = 25; // Dinamihan natin para mas buhay
+
+    for (let i = 0; i < petalCount; i++) {
+      const petal = document.createElement('div');
+      petal.classList.add('petal');
+      
+      const width = Math.random() * 15 + 15 + 'px';
+      const height = (parseFloat(width) * 1.2) + 'px'; // Medyo pahaba ang talulot
+      
+      petal.style.width = width;
+      petal.style.height = height;
+      petal.style.left = Math.random() * 100 + 'vw';
+      
+      petal.style.animationDuration = Math.random() * 4 + 6 + 's';
+      petal.style.animationDelay = Math.random() * 5 + 's';
+      
+      // Random rotation sa simula para hindi pare-pareho
+      petal.style.transform = `rotate(${Math.random() * 360}deg)`;
+      
+      container.appendChild(petal);
+    }
+  </script>
+
+</body>
+</html>
